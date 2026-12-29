@@ -241,14 +241,13 @@ export class LocalDate {
     const daysToAdd = Duration.isInstance(diff)
       ? diff.asDays
       : diff.days
-    const targetDate = new Date(
+    // setFullYear keeps years 0-99 as-is, unlike the Date constructor which
+    // maps them to 1900-1999.
+    const targetDate = new Date(2000, 0, 1, 0, 0, 0, 0)
+    targetDate.setFullYear(
       this.year,
       this.month - 1,
-      this.dayOfMonth + daysToAdd,
-      0,
-      0,
-      0,
-      0
+      this.dayOfMonth + daysToAdd
     )
     return LocalDate.from(targetDate)
   }

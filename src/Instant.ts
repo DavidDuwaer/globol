@@ -73,7 +73,9 @@ export class Instant {
 
   public static ofEpochMilli(epochMilli: number) {
     const secondsSinceEpoch = Math.floor(epochMilli / 1000)
-    const microsInSecond = (epochMilli % 1000) * 1000
+    // Use the distance from the floored second so the sub-second part stays
+    // non-negative for timestamps before 1970 (where % keeps the sign).
+    const microsInSecond = (epochMilli - secondsSinceEpoch * 1000) * 1000
     return new Instant(secondsSinceEpoch, microsInSecond)
   }
 
