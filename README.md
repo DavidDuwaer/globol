@@ -89,6 +89,19 @@ Similar methods exist on all Globol data types.
 Once a data type is instantiated, there are methods for converting between them and doing calculations and
 comparisons with them.
 
+Each concrete time type has an `equal` method for comparing two or more values of that type.
+All arguments must agree. A missing value matches only the same kind of missing value.
+
+```typescript
+LocalTime.equal(LocalTime.of(9), LocalTime.of(9, 0), LocalTime.of(9, 0, 0)) // true
+Duration.equal(Duration.ofHours(1), Duration.ofMinutes(60)) // true
+LocalDate.equal(null, null) // true
+LocalDate.equal(null, undefined) // false
+```
+
+`ZonedDateTime.equal` checks both the instant and the zone ID. To compare only the
+instant, pass the results of `toInstant()` to `Instant.equal`.
+
 Below is a dedicated description for each data type.
 
 ### Instant

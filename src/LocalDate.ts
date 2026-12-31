@@ -15,6 +15,7 @@ import {requireValidDate} from './util/requireValidDate'
 import {handleParseEdgeCases} from './handleParseEdgeCases'
 import {LIB_ID} from './util/LIB_ID'
 import {Duration} from './Duration'
+import {equalBy, EqualityArgs} from './util/equalBy.js'
 
 export type MonthNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 export type DayOfMonthNumber =
@@ -162,6 +163,11 @@ export class LocalDate {
       return this.dayOfMonth - other.dayOfMonth
     }
     return 0
+  }
+
+  /** Compares two or more nullable calendar dates. */
+  public static equal(...values: EqualityArgs<LocalDate>): boolean {
+    return equalBy(values, (a, b) => a.equals(b))
   }
 
   public equals(localDate: LocalDate | null | undefined): boolean {

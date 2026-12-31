@@ -9,6 +9,7 @@ import {ISOSerializationOptions} from './util/ISOSerializationOptions.js'
 import {defaults} from './defaults.js'
 import {handleParseEdgeCases} from './handleParseEdgeCases'
 import {LIB_ID} from './util/LIB_ID'
+import {equalBy, EqualityArgs} from './util/equalBy.js'
 
 export type HourNumber = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
   | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19
@@ -120,6 +121,11 @@ export class LocalTime {
       }`
     }
     return value
+  }
+
+  /** Compares two or more nullable times, including seconds and milliseconds. */
+  public static equal(...values: EqualityArgs<LocalTime>): boolean {
+    return equalBy(values, (a, b) => a.equals(b))
   }
 
   public equals(localTime: LocalTime | null | undefined) {
