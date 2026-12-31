@@ -11,6 +11,7 @@ import {requireValidISOWeekDayNumber} from './util/requireValidISOWeekDayNumber.
 import {requireValidMoment} from './util/requireValidMoment.js'
 import {toZoneId} from './util/toZoneId.js'
 import {ISOSerializationOptions} from './util/ISOSerializationOptions.js'
+import {equalBy, EqualityArgs} from './util/equalBy.js'
 
 export class LocalDateTime {
   private readonly date: LocalDate
@@ -75,6 +76,11 @@ export class LocalDateTime {
       this.time.second,
       this.time.millisecond
     )
+  }
+
+  /** Compares both the date and time of two or more nullable local date-times. */
+  public static equal(...values: EqualityArgs<LocalDateTime>): boolean {
+    return equalBy(values, (a, b) => a.date.equals(b.date) && a.time.equals(b.time))
   }
 
   public isBefore(other: LocalDateTime) {

@@ -11,6 +11,7 @@ import {handleParseEdgeCases} from './handleParseEdgeCases'
 import {DayOfMonthNumber, LocalDate, MonthNumber} from './LocalDate'
 import {HourNumber, LocalTime, midnight, MinuteNumber} from './LocalTime'
 import {LIB_ID} from './util/LIB_ID'
+import {equalBy, EqualityArgs} from './util/equalBy.js'
 
 const BRAND = Symbol.for(`${LIB_ID}_Instant`)
 
@@ -200,6 +201,11 @@ export class Instant {
 
   public isOnOrBefore(otherInstant: Instant): boolean {
     return this.compareTo(otherInstant) <= 0
+  }
+
+  /** Compares two or more nullable instants at full precision. */
+  public static equal(...values: EqualityArgs<Instant>): boolean {
+    return equalBy(values, (a, b) => a.equals(b))
   }
 
   /**

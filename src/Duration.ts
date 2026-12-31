@@ -5,6 +5,7 @@ import {requireInt} from './util/requireInt.js'
 import {padToThreeDigits} from './util/padToThreeDigits.js'
 import {padToTwoDigits} from './util/padToTwoDigits.js'
 import {LIB_ID} from './util/LIB_ID'
+import {equalBy, EqualityArgs} from './util/equalBy.js'
 
 const BRAND = Symbol.for(`${LIB_ID}_Duration`)
 
@@ -118,6 +119,13 @@ export class Duration {
       return milliseconds
     }
     return Duration.parse(`PT${milliseconds / 1000}S`)
+  }
+
+  /** Compares elapsed durations in milliseconds, regardless of the units used to create them. */
+  public static equal(...values: EqualityArgs<Duration>): boolean {
+    return equalBy(values, (a, b) =>
+      a.momentDuration.asMilliseconds() === b.momentDuration.asMilliseconds()
+    )
   }
 
   public static between(fromExcl: Instant, toIncl: Instant) {

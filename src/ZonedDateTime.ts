@@ -9,6 +9,7 @@ import {requireValidDate} from './util/requireValidDate.js'
 import {ISOSerializationOptions} from './util/ISOSerializationOptions.js'
 import {defaults} from './defaults.js'
 import {toZoneId} from './util/toZoneId'
+import {equalBy, EqualityArgs} from './util/equalBy.js'
 
 export class ZonedDateTime {
   private readonly zonedMoment: moment.Moment
@@ -58,6 +59,14 @@ export class ZonedDateTime {
     return new ZonedDateTime(
       jsDate,
       zoneId
+    )
+  }
+
+  /** Compares both the instant and the named time zone. */
+  public static equal(...values: EqualityArgs<ZonedDateTime>): boolean {
+    return equalBy(values, (a, b) =>
+      a.zonedMoment.valueOf() === b.zonedMoment.valueOf()
+      && a.zonedMoment.tz() === b.zonedMoment.tz()
     )
   }
 
